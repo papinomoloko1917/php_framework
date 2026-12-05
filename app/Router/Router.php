@@ -7,17 +7,22 @@ use RuntimeException;
 
 class Router
 {
-    public function handler(array $routes, Request $request)
+    public function __construct(
+        public array $routes,
+        public Request $request,
+    ) {}
+
+    public function handler()
     {
-        foreach ($routes as $route) {
-            if ($route->getPath() === $request->getPath()) {
-                if ($route->getMethod() === $request->getMethod()) {
+        foreach ($this->routes as $route) {
+            if ($route->getPath() === $this->request->getPath()) {
+                if ($route->getMethod() === $this->request->getMethod()) {
                     return $route;
                 }
 
-                throw new RuntimeException("Некорректный метод . {$request->getMethod()}");
+                throw new RuntimeException("Некорректный метод . {$this->request->getMethod()}");
             }
         }
-        throw new RuntimeException("Некорректный маршрут . {$request->getPath()}");
+        throw new RuntimeException("Некорректный маршрут . {$this->request->getPath()}");
     }
 }

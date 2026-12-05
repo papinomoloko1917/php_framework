@@ -4,24 +4,25 @@ declare(strict_types=1);
 
 namespace App;
 
-use App\Dispatcher\Dispatcher;
-use App\Request\Request;
-use App\Router\Router;
+use App\Container\Container;
 
 class App
 {
+    private readonly Container $container;
+
+    public function __construct()
+    {
+        $this->container = new Container;
+    }
+
     public function run()
     {
-        $request = new Request;
-
-        $router = new Router;
-
-        $dispatcher = new Dispatcher;
-
         $routes = require __DIR__ . '/routes/routes.php';
 
-        $route = $router->handler($routes, $request);
+        $route = $this->container
+            ->router
+            ->handler();
 
-        $page = $dispatcher->dispatch($route);
+        $page = $this->container->dispatcher->dispatch($route);
     }
 }
