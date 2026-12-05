@@ -1,0 +1,39 @@
+
+{
+  "languages": {
+    "PHP": {
+      "tab_size": 4,
+      "hard_tabs": false,
+      "preferred_line_length": 120,
+      "soft_wrap": "editor_width",
+
+      "enable_language_server": true,
+
+      "language_servers": [
+        "intelephense",
+        "!phpactor",
+        "!phptools",
+        "!phpantom",
+        "..."
+      ],
+
+      "show_completions_on_input": true,
+      "show_completion_documentation": true,
+
+      "format_on_save": "on",
+      "formatter": "language_server"
+    }
+  },
+
+  "lsp": {
+    "intelephense": {
+      "settings": {
+        "intelephense": {
+          "format": {
+            "enable": true
+          }
+        }
+      }
+    }
+  }
+}
