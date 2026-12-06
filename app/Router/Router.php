@@ -3,6 +3,7 @@
 namespace App\Router;
 
 use App\Request\Request;
+use App\Route\Route;
 use RuntimeException;
 
 class Router
@@ -12,17 +13,32 @@ class Router
         public Request $request,
     ) {}
 
-    public function handler()
+    public function handler(): Route
     {
-        foreach ($this->routes as $route) {
-            if ($route->getPath() === $this->request->getPath()) {
-                if ($route->getMethod() === $this->request->getMethod()) {
-                    return $route;
-                }
+        $pathMatched = false;
 
-                throw new RuntimeException("Некорректный метод . {$this->request->getMethod()}");
+        foreach ($this->routes as $route) {
+            if ($this->request->getPath() !== $route->getPath()) {
+                continue;
+            }
+
+            $pathMatched = true;
+
+            if ($this->request->getMethod() === $route->getMethod()) {
+                return $route;
             }
         }
-        throw new RuntimeException("Некорректный маршрут . {$this->request->getPath()}");
+
+        if ($pathMatched) {
+            throw new RuntimeException(
+                "Метод {$this->request->getMethod()} не поддерживается для {$this->request->getPath()}",
+                405
+            );
+        }
+
+        throw new RuntimeException(
+            "Маршрут {$this->request->getPath()} не найден",
+            404
+        );
     }
 }

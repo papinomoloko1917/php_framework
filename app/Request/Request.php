@@ -18,7 +18,7 @@ class Request
     {
         $this->url = $_SERVER['REQUEST_URI'] ?? '/';
 
-        $this->method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        $this->method = strtoupper($_SERVER['REQUEST_METHOD']) ?? 'GET';
 
         $this->path = rtrim(parse_url($this->url, PHP_URL_PATH) ?: '/', '/') ?: '/';
     }

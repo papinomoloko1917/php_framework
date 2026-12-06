@@ -24,5 +24,7 @@ class App
             ->handler();
 
         $page = $this->container->dispatcher->dispatch($route);
+
+        echo $page;
     }
 }

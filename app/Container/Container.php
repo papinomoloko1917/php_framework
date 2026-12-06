@@ -7,6 +7,7 @@ namespace App\Container;
 use App\Dispatcher\Dispatcher;
 use App\Request\Request;
 use App\Router\Router;
+use App\View\View;
 
 class Container
 {
@@ -14,6 +15,7 @@ class Container
     public readonly Request $request;
     public readonly Router $router;
     public readonly Dispatcher $dispatcher;
+    public readonly View $view;
 
     public function __construct()
     {
@@ -31,6 +33,8 @@ class Container
             $this->request,
         );
 
-        $this->dispatcher = new Dispatcher;
+        $this->view = new View;
+
+        $this->dispatcher = new Dispatcher($this->view);
     }
 }

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-class TestController
+class TestController extends Controller
 {
     public function index()
     {
-        return 'Test';
+        return $this->view('home', ['number' => 7,]);
     }
 }
