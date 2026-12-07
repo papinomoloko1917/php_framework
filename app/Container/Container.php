@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Container;
 
+use App\Database\Database;
 use App\Dispatcher\Dispatcher;
 use App\Request\Request;
 use App\Router\Router;
@@ -16,6 +17,7 @@ class Container
     public readonly Router $router;
     public readonly Dispatcher $dispatcher;
     public readonly View $view;
+    public readonly Database $database;
 
     public function __construct()
     {
@@ -34,6 +36,8 @@ class Container
         );
 
         $this->view = new View;
+
+        $this->database = new Database();
 
         $this->dispatcher = new Dispatcher($this->view);
     }
