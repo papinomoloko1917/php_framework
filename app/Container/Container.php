@@ -8,6 +8,7 @@ use App\Database\Database;
 use App\Dispatcher\Dispatcher;
 use App\Request\Request;
 use App\Router\Router;
+use App\Services\ControllerManager;
 use App\View\View;
 
 class Container
@@ -18,6 +19,7 @@ class Container
     public readonly Dispatcher $dispatcher;
     public readonly View $view;
     public readonly Database $database;
+    public readonly ControllerManager $controllerManager;
 
     public function __construct()
     {
@@ -37,8 +39,10 @@ class Container
 
         $this->view = new View;
 
-        $this->database = new Database();
+        $this->controllerManager = new ControllerManager;
 
-        $this->dispatcher = new Dispatcher($this->view);
+        $this->database = new Database;
+
+        $this->dispatcher = new Dispatcher($this->view, $this->controllerManager, $this->database);
     }
 }

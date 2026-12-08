@@ -35,6 +35,10 @@ class Database
 
     private function getEnv(string $value): string
     {
-        return getenv($value) ?? '';
+        if (getenv($value)) {
+            return getenv($value);
+        }
+
+        return '';
     }
 }
