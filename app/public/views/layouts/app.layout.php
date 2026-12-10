@@ -9,7 +9,14 @@
 </head>
 
 <body>
-    <?= $content ?>
+    <header>
+        <?php
+        require dirname(__DIR__, 2) . '/views/components/header.php';
+        ?>
+    </header>
+    <div class="container">
+        <?= $content ?>
+    </div>
 
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 </body>

@@ -43,6 +43,11 @@ class Container
 
         $this->database = new Database;
 
-        $this->dispatcher = new Dispatcher($this->view, $this->controllerManager, $this->database);
+        $this->dispatcher = new Dispatcher(
+            $this->view,
+            $this->controllerManager,
+            $this->database,
+            $this->request,
+        );
     }
 }

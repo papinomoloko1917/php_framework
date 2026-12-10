@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Database\Database;
 use App\View\View;
+use App\Request\Request;
 
 class AuthController extends Controller
 {
@@ -22,12 +23,31 @@ class AuthController extends Controller
         return $this->view('auth/register');
     }
 
-    public function store(): string
+    public function store(): void
     {
-        if ($this->database->conn()) {
-            return "Подключение к базе данных успешно";
-        }
+        $name = Request::input('name');
 
-        return "Некорректное подключаение к базе данных";
+        $email = Request::input('email');
+
+        $password = Request::input('password');
+
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+        $sql = "INSERT INTO users (
+        name, email, password
+        ) VALUES (
+        :name, :email, :password
+        )";
+
+        $stmt = $this->database->conn()->prepare($sql);
+
+        $stmt->execute([
+            'name' => $name,
+            'email' => $email,
+            'password' => $passwordHash,
+        ]);
+
+        header('Location: /');
+        exit();
     }
 }

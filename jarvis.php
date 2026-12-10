@@ -9,14 +9,25 @@ require __DIR__ . '/vendor/autoload.php';
 
 use App\Database\Database;
 
-$database =  new Database;
+$command = $argv[1];
 
-$conn = $database->conn();
+if ($command === 'migrate') {
 
-$conn->exec(
-    'CREATE TABLE IF NOT EXISTS users(
+    $database =  new Database;
+
+    $conn = $database->conn();
+
+    $conn->exec(
+        'CREATE TABLE IF NOT EXISTS users(
 id SERIAL PRIMARY KEY,
 email VARCHAR(255) NOT NULL,
 name VARCHAR(255) NOT NULL,
 password VARCHAR(255) NOT NULL)'
-);
+    );
+
+    echo "Миграция таблицы users прошла успешно" . PHP_EOL;
+    exit(0);
+}
+
+echo "Неверная команда" . ' - ' . $command . PHP_EOL;
+exit(1);

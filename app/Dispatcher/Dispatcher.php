@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Dispatcher;
 
-use App\Controller\AuthController;
 use App\Database\Database;
+use App\Request\Request;
 use App\Route\Route;
 use App\Services\ControllerManager;
 use App\View\View;
@@ -17,6 +17,7 @@ class Dispatcher
         public View $view,
         public ControllerManager $controllerManager,
         public Database $database,
+        public Request $request,
     ) {}
 
     public function dispatch(Route $route): mixed
@@ -33,6 +34,7 @@ class Dispatcher
             $controller = new $handler(
                 $this->view,
                 $this->database,
+                $this->request,
             );
         } else {
             $controller = new $handler($this->view,);

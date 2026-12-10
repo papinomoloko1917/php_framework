@@ -37,4 +37,9 @@ class Request
     {
         return $this->path;
     }
+
+    public static function input(string $value): string
+    {
+        return $_REQUEST[$value] ?? '';
+    }
 }
