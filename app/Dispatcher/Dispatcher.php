@@ -6,8 +6,10 @@ namespace App\Dispatcher;
 
 use App\Database\Database;
 use App\Request\Request;
+use App\Response\Response;
 use App\Route\Route;
 use App\Services\ControllerManager;
+use App\Validator\AuthValidator;
 use App\View\View;
 use Closure;
 
@@ -18,6 +20,8 @@ class Dispatcher
         public ControllerManager $controllerManager,
         public Database $database,
         public Request $request,
+        public Response $response,
+        public AuthValidator $authValidator,
     ) {}
 
     public function dispatch(Route $route): mixed
@@ -33,11 +37,16 @@ class Dispatcher
         if ($needDb) {
             $controller = new $handler(
                 $this->view,
+                $this->response,
+                $this->authValidator,
                 $this->database,
                 $this->request,
             );
         } else {
-            $controller = new $handler($this->view,);
+            $controller = new $handler(
+                $this->view,
+                $this->response,
+            );
         }
 
         return $controller->$method();

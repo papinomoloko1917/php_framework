@@ -3,7 +3,7 @@
 
         <div class="mb-3">
             <label for="name" class="form-label">Имя</label>
-            <input name="name" type="text" class="form-control" id="name">
+            <input name="name" type="number" class="form-control" id="name">
         </div>
 
         <div class="mb-3">

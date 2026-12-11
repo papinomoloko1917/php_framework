@@ -7,15 +7,19 @@ namespace App\Controller;
 use App\Database\Database;
 use App\View\View;
 use App\Request\Request;
+use App\Response\Response;
+use App\Validator\AuthValidator;
 
 class AuthController extends Controller
 {
 
     public function __construct(
         View $view,
+        Response $response,
+        protected AuthValidator $authValidator,
         protected Database $database,
     ) {
-        parent::__construct($view);
+        parent::__construct($view, $response);
     }
 
     public function create(): string
@@ -27,9 +31,17 @@ class AuthController extends Controller
     {
         $name = Request::input('name');
 
+        $error[] = $this->authValidator->name($name);
+
         $email = Request::input('email');
 
+        $error[] = $this->authValidator->email($email);
+
         $password = Request::input('password');
+
+        $error[] = $this->authValidator->password($password);
+
+        dd($error);
 
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
@@ -47,7 +59,6 @@ class AuthController extends Controller
             'password' => $passwordHash,
         ]);
 
-        header('Location: /');
-        exit();
+        Response::redirect('/');
     }
 }

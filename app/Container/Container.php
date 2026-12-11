@@ -7,8 +7,10 @@ namespace App\Container;
 use App\Database\Database;
 use App\Dispatcher\Dispatcher;
 use App\Request\Request;
+use App\Response\Response;
 use App\Router\Router;
 use App\Services\ControllerManager;
+use App\Validator\AuthValidator;
 use App\View\View;
 
 class Container
@@ -20,6 +22,8 @@ class Container
     public readonly View $view;
     public readonly Database $database;
     public readonly ControllerManager $controllerManager;
+    public readonly Response $response;
+    public readonly AuthValidator $authValidator;
 
     public function __construct()
     {
@@ -41,6 +45,10 @@ class Container
 
         $this->controllerManager = new ControllerManager;
 
+        $this->response = new Response;
+
+        $this->authValidator = new AuthValidator;
+
         $this->database = new Database;
 
         $this->dispatcher = new Dispatcher(
@@ -48,6 +56,8 @@ class Container
             $this->controllerManager,
             $this->database,
             $this->request,
+            $this->response,
+            $this->authValidator,
         );
     }
 }
