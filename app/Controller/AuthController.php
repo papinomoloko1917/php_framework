@@ -31,17 +31,23 @@ class AuthController extends Controller
     {
         $name = Request::input('name');
 
-        $error[] = $this->authValidator->name($name);
-
         $email = Request::input('email');
-
-        $error[] = $this->authValidator->email($email);
 
         $password = Request::input('password');
 
-        $error[] = $this->authValidator->password($password);
+        $errors = $this->authValidator->validate($name, $email, $password);
 
-        dd($error);
+        if (!empty($errors)) {
+
+            $_SESSION['old'] = [
+                'name' => $name,
+                'email' => $email,
+            ];
+
+            $_SESSION['errors'] = $errors;
+
+            Response::redirect('/auth/register');
+        }
 
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 

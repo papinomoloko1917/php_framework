@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+session_start();
+
 use App\Database\Database;
 
 define('APP_PATH', dirname(__DIR__, 2) . '/vendor/autoload.php');
